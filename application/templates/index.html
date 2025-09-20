@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+<link rel="stylesheet" href="css/index.css">
+
+{% block title%}
+    <title>Lyrical Lab - Home</title>
+{% endblock %}
+
+{% block quote %}
+    <p>Unleash your words, craft your flow 🎤</p>
+{% endblock %}
+
+{% block main %}
+    <main>
+    <section class="intro">
+      <h2>Welcome to Lyrical Lab</h2>
+      <p>Experiment with rhymes, synonyms, homophones, and related words. Build your lyrics, check your syllables, and save your creations in your personal notebook.</p>
+      <a href="#search" class="cta-btn">Start Writing</a>
+    </section>
+
+    <section id="search" class="search-section">
+      <h2>Lyric Tools</h2>
+      <div class="search-box">
+        <input type="text" id="word-input" placeholder="Type a word...">
+        <select id="search-type">
+          <option value="rhyme">Rhyme</option>
+          <option value="nearRhyme">Near Rhyme</option>
+          <option value="synonym">Synonym</option>
+          <option value="related">Related Word</option>
+          <option value="homophone">Homophone</option>
+        </select>
+        <button id="search-btn">Search</button>
+      </div>
+      <ul id="results-list">
+        <!-- JS will fill results here -->
+      </ul>
+    </section>
+
+    <section class="notebook-section">
+      <h2>Your Notebook</h2>
+      <button id="view-notebook">View Saved Words</button>
+      <ul id="notebook-list">
+        <!-- Saved words appear here -->
+      </ul>
+    </section>
+  </main>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lyrical Lab - Home</title>
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+  <header>
+    <h1>Lyrical Lab</h1>
+    <p>Unleash your words, craft your flow 🎤</p>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>Welcome to Lyrical Lab</h2>
+      <p>Experiment with rhymes, synonyms, homophones, and related words. Build your lyrics, check your syllables, and save your creations in your personal notebook.</p>
+      <a href="#search" class="cta-btn">Start Writing</a>
+    </section>
+
+    <section id="search" class="search-section">
+      <h2>Lyric Tools</h2>
+      <div class="search-box">
+        <input type="text" id="word-input" placeholder="Type a word...">
+        <select id="search-type">
+          <option value="rhyme">Rhyme</option>
+          <option value="nearRhyme">Near Rhyme</option>
+          <option value="synonym">Synonym</option>
+          <option value="related">Related Word</option>
+          <option value="homophone">Homophone</option>
+        </select>
+        <button id="search-btn">Search</button>
+      </div>
+      <ul id="results-list">
+       
+      </ul>
+    </section>
+
+    <section class="notebook-section">
+      <h2>Your Notebook</h2>
+      <button id="view-notebook">View Saved Words</button>
+      <ul id="notebook-list">
+        
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Connor's Lyrical Lab</p>
+  </footer>
+
+ 
+</body>
+</html> -->
