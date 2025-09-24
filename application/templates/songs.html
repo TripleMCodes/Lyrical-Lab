@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+<link rel="stylesheet" href="css/songs.css">
+
+{% block title %}
+    <title>Display Songs - Lyrical Lab</title>
+{% endblock %}
+
+{% block quote%}    
+    <p>Explore your songs library 🎵</p>
+{% endblock %}
+
+  {% block main %}
+    <main>
+    <!-- Filters Section -->
+    <section class="filters">
+      <h2>Filter Songs</h2>
+      <div class="filter-box">
+        <select id="genre-filter">
+          <option value="">All Genres</option>
+          <option value="pop">Pop</option>
+          <option value="hiphop">Hip-Hop</option>
+          <option value="rock">Rock</option>
+          <option value="edm">EDM</option>
+        </select>
+
+        <select id="mood-filter">
+          <option value="">All Moods</option>
+          <option value="happy">Happy</option>
+          <option value="sad">Sad</option>
+          <option value="chill">Chill</option>
+          <option value="angry">Angry</option>
+        </select>
+
+        <select id="theme-filter">
+          <option value="">All Themes</option>
+          <option value="love">Love</option>
+          <option value="party">Party</option>
+          <option value="breakup">Breakup</option>
+          <option value="inspiration">Inspiration</option>
+        </select>
+
+        <select id="language-filter">
+          <option value="">All Languages</option>
+          <option value="english">English</option>
+          <option value="korean">Korean</option>
+          <option value="spanish">Spanish</option>
+        </select>
+
+        <button id="apply-filters">Apply Filters</button>
+      </div>
+    </section>
+
+    <!-- Songs Display Section -->
+    <section class="songs-list">
+      <h2>Song Library</h2>
+      <div class="song-cards">
+        <!-- Example card, JS will generate dynamically -->
+        <div class="song-card">
+          <h3>Song Title</h3>
+          <p><strong>Artist:</strong> Artist Name</p>
+          <p><strong>Genre:</strong> Pop</p>
+          <p><strong>Mood:</strong> Happy</p>
+          <p><strong>Theme:</strong> Love</p>
+        </div>
+
+        <div class="song-card">
+          <h3>Another Song</h3>
+          <p><strong>Artist:</strong> Artist Name</p>
+          <p><strong>Genre:</strong> Rock</p>
+          <p><strong>Mood:</strong> Chill</p>
+          <p><strong>Theme:</strong> Inspiration</p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+  {% endblock %}

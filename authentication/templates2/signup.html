@@ -1,0 +1,60 @@
+{% extends 'base2.html' %}
+
+
+{% block title %}
+    <title>Lyrical lab - Sign Up</title>
+{% endblock %}
+ 
+{% block subtitle %}
+    <p>create an account and create an account of lyricism</p>
+{% endblock %}
+
+{% block form %}
+<div class="container">
+    <div class="signup-container">
+    <h1>Create an Account</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-messages">
+      {% for category, message in messages %}
+        <div class="alert {{ category }}">
+          {{message}}
+        </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+
+    <form class="signup-form" action="{{url_for('authen.sign_up')}}" method="post">
+
+      <div class="form-group">
+        <label for="name">Artist Name</label>
+        <input type="text" id="artistname" name="artistname" placeholder="Enter your artist name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="age">Age</label>
+        <input type="number" id="age" name="age" placeholder="Enter your age" min="13" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter password" required>
+      </div>
+
+      <div class="form-group">
+        <label for="confirm-password">Confirm Password</label>
+        <input type="password" id="confirm-password" name="confirm-password" placeholder="Re-enter password" required>
+      </div>
+
+      <button type="submit">Sign Up</button>
+    </form>
+
+    <p class="login-link">Already have an account? <a href="{{url_for('authen.login')}}">Login</a></p>
+  </div>
+</div>
+{% endblock %}
+
+

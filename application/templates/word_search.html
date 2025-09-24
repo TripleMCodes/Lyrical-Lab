@@ -1,16 +1,16 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lyrical Lab</title>
-  <link rel="stylesheet" href="css/word_search.css">
-</head>
-<body>
-  <header>
-    <h1>Lyrical Lab</h1>
-    <p>Your online lyrical playground 🎤</p>
-  </header>
+{% extends 'base.html' %}
+
+<link rel="stylesheet" href="css/word_search.css">
+
+{% block title %}
+  <title>Lyrical Lab - Search</title>
+{% endblock %}
+
+{% block qoute %}
+   <p>Your online lyrical playground 🎤</p>
+{% endblock %}
+
+{% block main %}
 
   <main>
     <section class="search-section">
@@ -41,10 +41,4 @@
     </section>
   </main>
 
-  <footer>
-    <p>&copy; 2025 Connor's Lyrical Lab</p>
-  </footer>
-
-  <!-- <script src="{{ url_for('static', filename='app.js') }}"></script> -->
-</body>
-</html>
+{% endblock %}

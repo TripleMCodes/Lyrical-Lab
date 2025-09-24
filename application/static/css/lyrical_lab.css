@@ -1,0 +1,236 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+body {
+  background-color: #2b1e3c;
+  color: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  background-color: #3a2b53;
+  text-align: center;
+  padding: 2rem;
+  border-bottom: 2px solid #5d4b7a;
+}
+
+header h1 {
+  color: #dcb6ff;
+  font-size: 2.5rem;
+}
+
+header p {
+  color: #e0c8ff;
+  margin-top: 0.5rem;
+}
+
+main {
+  flex: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Song Details */
+.song-details h2 {
+  color: #dcb6ff;
+  margin-bottom: 0.5rem;
+}
+
+.details-inputs {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.details-inputs input {
+  flex: 1 1 45%;
+  padding: 1rem 1rem;
+  border-radius: 5px;
+  border: none;
+  background-color: #443360;
+  color: #f5f5f5;
+  font-size: 1rem;
+
+}
+
+/* Lyric Writing */
+.lyric-writing h2 {
+  color: #dcb6ff;
+  margin-bottom: 0.5rem;
+  font-size: 3rem
+}
+
+.font-controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.font-controls button {
+  padding: 0.5rem 1rem;
+  background-color: #dcb6ff;
+  color: #2b1e3c;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.font-controls button:hover {
+  background-color: #c29cff;
+}
+
+#lyrics-area {
+  width: 100%;
+  min-height: 80%;
+  padding: 1rem;
+  border-radius: 8px;
+  border: none;
+  background-color: #443360;
+  color: #f5f5f5;
+  resize: vertical;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* Word Search */
+.word-search h2 {
+  color: #dcb6ff;
+  margin-bottom: 0.5rem;
+}
+
+.search-box {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.search-box input,
+.search-box select,
+.search-box button {
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  border: none;
+  background-color: #443360;
+  color: #f5f5f5;
+  flex: 1 1 100%;
+}
+
+.search-box button {
+  background-color: #dcb6ff;
+  color: #2b1e3c;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.search-box button:hover {
+  background-color: #c29cff;
+}
+
+ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+li, .counter p {
+  background-color: #443360;
+  padding: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 5px;
+  color: #f5f5f5;
+}
+
+
+/* Style for the results list in Word Explorer */
+#results-list {
+  margin-top: 1em;
+  padding: 0.5em 1em;
+  background:  #443360;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  list-style: none;
+  min-height: 2em;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+#results-list li {
+  padding: 0.5em 0.75em;
+  margin: 0.25em 0;
+  border-bottom: 1px solid #e0e7ef;
+ color: #e0c8ff;
+  font-size: 1.05em;
+  background:  #3a2b53;
+  border-radius: 4px;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+#results-list li:last-child {
+  border-bottom: none;
+}
+
+#results-list li:hover {
+  background: #e0e7ef;
+  color: #3a86ff;
+}
+
+/* Footer */
+footer {
+  background-color: #3a2b53;
+  text-align: center;
+  padding: 1rem;
+  border-top: 2px solid #5d4b7a;
+  color: #e0c8ff;
+}
+
+/*-------------------*/
+/* Media Queries */
+/*-------------------*/
+
+/* Mobile */
+@media screen and (max-width: 576px) {
+  header h1 { font-size: 2rem; }
+  header p { font-size: 1rem; }
+  main { padding: 1rem; }
+
+  .details-inputs input,
+  .search-box input,
+  .search-box select,
+  .search-box button,
+  .font-controls button {
+    flex: 1 1 100%;
+  }
+
+  #lyrics-area {
+    min-height: 200px;
+  }
+}
+
+/* Tablet */
+@media screen and (min-width: 577px) and (max-width: 900px) {
+  main { max-width: 700px; padding: 1.5rem; }
+}
+
+/* Desktop */
+@media screen and (min-width: 901px) {
+  main { max-width: 900px; }
+  .details-inputs input { flex: 1 1 45%; }
+  .search-box input,
+  .search-box select { flex: 2 1 70%; }
+  .search-box button { flex: 1 1 25%; }
+  .font-controls button { flex: 1 1 auto; }
+}

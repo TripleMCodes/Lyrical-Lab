@@ -5,14 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   {% block title %}
   {% endblock %}
+  <link rel="stylesheet" href="{{url_for('home.static', filename='css/lyrical_lab.css')}}">
   <link rel="stylesheet" href="css/index.css">
+
 </head>
 <body>
   <header>
     <h1>Lyrical Lab</h1>
 
-    {% block quote%}
+    {% block quote %}
     {% endblock %}
+
+  <nav>
+    <ul>
+      <li><a href="{{ url_for('home.index') }}">Home</a></li>
+      {% if current_user.is_authenticated %}
+        <li><a href="{{ url_for('home.songs') }}">View Songs</a></li>
+        <li><a href="{{ url_for('home.lyrical_lab') }}">lyrical_lab</a></li>
+        <li><a href="{{ url_for('authen.logout') }}">Logout</a></li>
+      {% else %}
+        <li><a href="{{ url_for('authen.sign_up') }}">Sign up</a></li>
+        <li><a href="{{ url_for('authen.login') }}">Login</a></li>
+      {% endif %}
+      <li><a href="{{ url_for('home.word_search') }}">Word Search</a></li>
+    </ul>
+  </nav>
 
   </header>
 

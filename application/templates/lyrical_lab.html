@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+{% extends 'base.html' %}
+
+{% block title %}
+    <title>Lyrical Lab - Write Lyrics</title>
+{% endblock %}
+
+{% block quote %}
+    <p>Write, search, and save your lyrics 🎤</p>
+{% endblock %}
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-messages">
+      {% for category, message in messages %}
+        <div class="alert {{ category }}">
+          {{message}}
+        </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+{% block main %}
+     <main>
+    <!-- Song Details -->
+    <section class="song-details">
+      <h2>Song Details</h2>
+      <div class="details-inputs">
+        <input type="text" id="song-name" placeholder="Song Name" class="song-details">
+        <input type="text" id="artist" placeholder="Artist" class="song-details">
+        <input type="text" id="genre" placeholder="Genre" class="song-details">
+        <input type="text" id="mood" placeholder="Mood" class="song-details">
+      </div>
+    </section>
+
+    <!-- Lyric Writing Area -->
+    <section class="lyric-writing">
+      <h2>Write Your Lyrics</h2>
+      <div class="font-controls">
+        <button id="increase-font">A+</button>
+        <button id="decrease-font">A-</button>
+        <button id="save-lyrics">Save</button>
+      </div>
+      <textarea id="lyrics-area" placeholder="Type your lyrics here..."></textarea>
+    </section>
+
+    <!-- word counter -->
+    <section class="counter">
+      <p>Words: <span id="word-counter">0</span></p>
+    </section>
+
+    <!-- Word Search Section -->
+    <section class="word-search">
+      <h2>Word Explorer</h2>
+      <div class="search-box">
+        <input type="text" id="word-input" placeholder="Type a word...">
+        <select id="search-type">
+          <option value="rhyme">Rhyme</option>
+          <option value="nearRhyme">nearRhyme</option>
+          <option value="synonym">Synonym</option>
+          <option value="related">Related</option>
+          <option value="homophone">Homophone</option>
+        </select>
+        <button id="search-btn">Search</button>
+      </div>
+
+      <ul id="results-list">
+        <!-- JS will fill results here -->
+      </ul>
+    </section>
+  </main>
+
+  <script src="{{url_for('home.static', filename='js/lyrical_lab.js')}}" defer></script>
+{% endblock %}
+
+</html>
