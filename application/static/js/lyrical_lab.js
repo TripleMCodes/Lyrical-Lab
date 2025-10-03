@@ -1,3 +1,5 @@
+// const { createElement } = require("react");
+
 //Lyric Writing Area element
 let increaseFontBtn = document.getElementById('increase-font');
 let decreaseFontBtn = document.getElementById('decrease-font');
@@ -18,9 +20,11 @@ let songNameInput = document.getElementById('song-name');
 let artist = document.getElementById('artist');
 let genre = document.getElementById('genre');
 let mood = document.getElementById('mood');
+let album = document.getElementById('album');
 
 //counter
 let wordCounter = document.getElementById('word-counter');
+let syllableCountlist = document.querySelector('.counters');
 
 
 increaseFontBtn.addEventListener('click', () => {
@@ -82,10 +86,20 @@ function countSyllables() {
         body:JSON.stringify(lines)
     }).then(response => response.json())
         .then(data => {
-            // console.log("");
-            
+            // console.log(data);
+            addSyllableCount(data);
         })
     .catch(error => console.log(error))
+}
+
+function addSyllableCount(data) {
+    syllableCountlist.innerHTML = "";
+    data.forEach(line => {
+        let li = document.createElement('li');
+        let lineNumber = data.indexOf(line) + 1;
+        li.innerText = `line ${lineNumber}: ${line[1]}`;
+        syllableCountlist.appendChild(li);
+    });
 }
 
 searchBtn.addEventListener('click', async () => {
@@ -104,15 +118,17 @@ function saveLyrics() {
     let artistName = artist.value;
     let songGenre = genre.value;
     let song_mood = mood.value;
-    console.log(mood);
+    let albumValue = album.value;
 
+    // Build data object, only including non-empty fields
     let data = {
         "song-name": songName,
         "artist": artistName,
         "genre": songGenre,
-        "mood": song_mood,
         "lyrics": lyrics
-    }
+    };
+    if (song_mood) data["mood"] = song_mood;
+    if (albumValue) data["album"] = albumValue;
 
     fetch('/save-lyrics', {
         method: 'POST',

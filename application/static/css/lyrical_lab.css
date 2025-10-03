@@ -91,6 +91,17 @@ main {
   background-color: #c29cff;
 }
 
+.lyric-box{
+  display:flex;
+  flex-direction: row;
+  margin: 0;
+}
+
+.sybl-counter, .sybl-counter ul li {
+  height: 100%;
+}
+
+
 #lyrics-area {
   width: 100%;
   min-height: 80%;
@@ -153,6 +164,11 @@ li, .counter p {
   color: #f5f5f5;
 }
 
+.counter{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
 /* Style for the results list in Word Explorer */
 #results-list {
@@ -167,7 +183,7 @@ li, .counter p {
   overflow-y: auto;
 }
 
-#results-list li {
+#results-list li, .sybl-counter ul li {
   padding: 0.5em 0.75em;
   margin: 0.25em 0;
   border-bottom: 1px solid #e0e7ef;
@@ -178,12 +194,18 @@ li, .counter p {
   transition: background 0.2s;
   cursor: pointer;
 }
+.sybl-counter ul li{
+  padding:0rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
 #results-list li:last-child {
   border-bottom: none;
 }
 
-#results-list li:hover {
+#results-list li:hover, .sybl-counter ul li {
   background: #e0e7ef;
   color: #3a86ff;
 }
@@ -202,7 +224,7 @@ footer {
 /*-------------------*/
 
 /* Mobile */
-@media screen and (max-width: 576px) {
+@media screen and (min-width: 576px)  {
   header h1 { font-size: 2rem; }
   header p { font-size: 1rem; }
   main { padding: 1rem; }
@@ -212,7 +234,9 @@ footer {
   .search-box select,
   .search-box button,
   .font-controls button {
-    flex: 1 1 100%;
+    font-size: 1rem;
+    margin: .07rem;
+
   }
 
   #lyrics-area {
@@ -220,10 +244,30 @@ footer {
   }
 }
 
+/* @media screen and (min-width: 800px){
+  body{
+    font-size: 2rem;
+  }
+} */
+
 /* Tablet */
-@media screen and (min-width: 577px) and (max-width: 900px) {
-  main { max-width: 700px; padding: 1.5rem; }
+@media screen and (min-width: 360px){
+  .details-inputs input,
+  .search-box input,
+  .search-box select,
+  .search-box button,
+  .font-controls button {
+    flex: 1 1 100%;
+    /* padding: 0.2rem; */
+  }
 }
+/* @media screen and (min-width: 360px) and (max-width: 900px) {
+  main { max-width: 60px; padding: 1.5rem; }
+  nav{
+    display:flex;
+    flex-direction: row;
+  }
+} */
 
 /* Desktop */
 @media screen and (min-width: 901px) {

@@ -5,6 +5,8 @@ from flask_login import login_required, current_user
 import pronouncing 
 import pyphen
 import logging
+import datetime
+import re
 logging.basicConfig(level=logging.DEBUG)
 
 #syllable counter class
@@ -62,7 +64,38 @@ def word_search():
 
 @home.route('/display songs')
 def songs():
-    return render_template('songs.html')
+    from app import db
+    logging.debug(current_user.uid)
+    user_lyrics = Lyrics.query.filter_by(user_id=current_user.uid).all()
+
+    for lyric in user_lyrics:
+        logging.debug(
+            f'Song: {lyric.song_name}, Artist: {lyric.song_artist}, Genre: {lyric.song_genre}, Mood: {lyric.song_mood}')
+        # logging.debug(f'Song lyrics: {lyric.song_lyrics}')
+
+    for songs in user_lyrics:
+        songs.song_lyrics = re.sub(r'\r?\n', '<br>', songs.song_lyrics)
+
+    genres = [lyric.song_genre for lyric in user_lyrics]
+    moods = [lyric.song_mood for lyric in user_lyrics]
+    date = [lyric.date_created for lyric in user_lyrics]
+    albums =  [lyric.song_album for lyric in user_lyrics if lyric.song_album != None]
+
+    genres = list(set(genres))
+    moods = list(set(moods))
+    albums = list(set(albums))
+    # date = list(set(date))
+
+    
+
+    new_date = []
+    for dt in list(set(date)):
+        dt = dt.strftime("%d %B %Y")
+        new_date.append(dt)
+
+    logging.debug(moods)
+    logging.debug(new_date)
+    return render_template('songs.html', user_lyrics=user_lyrics, genres=genres, new_date=new_date, moods=moods, albums=albums)
 
 @home.route('/lyrical lab')
 @login_required
@@ -82,18 +115,83 @@ def syllable_count():
 @login_required
 def save_lyrics():
     data = request.get_json()
-    logging.debug(f'the data received is: {data}')
-    new_lyrics = Lyrics(
-        song_name=data.get('song-name'),
-        song_genre=data.get('genre'),
-        song_lyrics=data.get('lyrics'),
-        user_id=current_user.uid,
-        song_artist=data.get('artist'),
-        song_mood=data.get('mood')
-    )
+    # Check for required fields
+    required = ['song-name', 'genre', 'lyrics', 'artist']
+    if not all(data.get(field) for field in required):
+        return jsonify({"error": "Missing required fields"}), 400
+
+    # Build kwargs for Lyrics
+    lyrics_kwargs = {
+        "song_name": data.get('song-name'),
+        "song_genre": data.get('genre'),
+        "song_lyrics": data.get('lyrics'),
+        "user_id": current_user.uid,
+        "song_artist": data.get('artist')
+    }
+    if data.get('mood'):
+        lyrics_kwargs["song_mood"] = data.get('mood')
+    if data.get('album'):
+        lyrics_kwargs["song_album"] = data.get('album')
+
+    new_lyrics = Lyrics(**lyrics_kwargs)
 
     from app import db
     db.session.add(new_lyrics)
     db.session.commit()
     flash("Lyrics saved successfully!", "success")
     return jsonify({"message": "Lyrics saved successfully!"}), 200
+
+@home.route('/filter', methods=['POST', 'GET'])
+@login_required
+def filter():
+    data = request.get_json()
+    if not data:
+        return render_template('songs_list_partial.html', user_lyrics=[], genres=[], moods=[], date=[], albums=[])
+
+    genre = data.get("genre")
+    mood = data.get("mood")
+    date = data.get("date")
+    album = data.get("album")
+
+    logging.debug(genre)
+    logging.debug(mood)
+    logging.debug(date)
+    logging.debug(album)
+
+    filters = [Lyrics.user_id == current_user.uid]  # Always filter by current user
+
+    if genre:
+        filters.append(Lyrics.song_genre == genre)
+    if mood:
+        filters.append(Lyrics.song_mood == mood)
+    if album:
+        filters.append(Lyrics.song_album == album)
+    if date:
+        try:
+            date_formatted = datetime.datetime.strptime(date, "%d %B %Y").date()
+            filters.append(Lyrics.date_created == date_formatted)
+        except Exception as e:
+            logging.error(f"Date parsing error: {e}")
+
+    user_lyrics = Lyrics.query.filter(*filters).all()
+
+    # Replace newlines with <br> for HTML display
+    for song in user_lyrics:
+        song.song_lyrics = re.sub(r'\r?\n', '<br>', song.song_lyrics)
+
+    genres = list(set(lyric.song_genre for lyric in user_lyrics if lyric.song_genre))
+    moods = list(set(lyric.song_mood for lyric in user_lyrics if lyric.song_mood))
+    albums = list(set(getattr(lyric, "song_album", None) for lyric in user_lyrics if getattr(lyric, "song_album", None)))
+    dates = [lyric.date_created for lyric in user_lyrics if lyric.date_created]
+    
+    for song in user_lyrics:
+        logging.debug(song)
+
+    return render_template(
+        'songs_list_partial.html',
+        user_lyrics=user_lyrics,
+        genres=genres,
+        moods=moods,
+        albums=albums,
+        date=dates
+    )

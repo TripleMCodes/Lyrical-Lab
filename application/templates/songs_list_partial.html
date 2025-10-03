@@ -1,0 +1,16 @@
+{# filepath: templates/songs_list_partial.html #}
+{% for lyric in user_lyrics %}
+  <div class="song-card">
+    <h3>{{ lyric.song_name }}</h3>
+    <p><strong>Artist:</strong> {{ lyric.song_artist }}</p>
+    <p><strong>Genre:</strong> {{ lyric.song_genre }}</p>
+    <p><strong>Mood:</strong> {{ lyric.song_mood }}</p>
+    <p><strong>Album:</strong> {{ lyric.song_album }}</p>
+    <p class="lyrics">{{ lyric.song_lyrics|safe }}</p>
+    <p class="date">
+      {{ lyric.date_created.strftime("%d %B %Y") if lyric.date_created else "" }}
+    </p>
+  </div>
+{% else %}
+  <p>No songs found for these filters.</p>
+{% endfor %}

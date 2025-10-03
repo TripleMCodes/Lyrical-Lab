@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-<link rel="stylesheet" href="css/songs.css">
+<link rel="stylesheet" href="{{url_for('home.static' ,filename='css/songs.css')}}">
 
 {% block title %}
     <title>Display Songs - Lyrical Lab</title>
@@ -18,33 +18,39 @@
       <div class="filter-box">
         <select id="genre-filter">
           <option value="">All Genres</option>
-          <option value="pop">Pop</option>
-          <option value="hiphop">Hip-Hop</option>
+          {% for genre in genres %}
+            <option value="{{genre | lower}}">{{genre}}</option>
+          {% endfor %}
+          <!-- <option value="hiphop">Hip-Hop</option>
           <option value="rock">Rock</option>
-          <option value="edm">EDM</option>
+          <option value="edm">EDM</option> -->
         </select>
 
         <select id="mood-filter">
           <option value="">All Moods</option>
-          <option value="happy">Happy</option>
-          <option value="sad">Sad</option>
+          {% for mood in moods %}
+            <option value="{{mood | lower}}">{{mood}}</option>
+          {% endfor %}
+          <!-- <option value="sad">Sad</option>
           <option value="chill">Chill</option>
-          <option value="angry">Angry</option>
+          <option value="angry">Angry</option> -->
         </select>
 
-        <select id="theme-filter">
-          <option value="">All Themes</option>
-          <option value="love">Love</option>
-          <option value="party">Party</option>
+        <select id="date-filter">
+          <option value="">All Dates</option>
+          {% for date in new_date %}
+            <option value="{{date}}">{{date}}</option>
+          {% endfor %}
+          <!-- <option value="party">Party</option>
           <option value="breakup">Breakup</option>
-          <option value="inspiration">Inspiration</option>
+          <option value="inspiration">Inspiration</option> -->
         </select>
 
-        <select id="language-filter">
-          <option value="">All Languages</option>
-          <option value="english">English</option>
-          <option value="korean">Korean</option>
-          <option value="spanish">Spanish</option>
+        <select id="album-filter">
+          <option value="">All Albums</option>
+          {% for album in albums %}
+            <option value="{{album | lower}}">{{album}}</option>
+          {% endfor %}
         </select>
 
         <button id="apply-filters">Apply Filters</button>
@@ -56,23 +62,22 @@
       <h2>Song Library</h2>
       <div class="song-cards">
         <!-- Example card, JS will generate dynamically -->
-        <div class="song-card">
-          <h3>Song Title</h3>
-          <p><strong>Artist:</strong> Artist Name</p>
-          <p><strong>Genre:</strong> Pop</p>
-          <p><strong>Mood:</strong> Happy</p>
-          <p><strong>Theme:</strong> Love</p>
-        </div>
-
-        <div class="song-card">
-          <h3>Another Song</h3>
-          <p><strong>Artist:</strong> Artist Name</p>
-          <p><strong>Genre:</strong> Rock</p>
-          <p><strong>Mood:</strong> Chill</p>
-          <p><strong>Theme:</strong> Inspiration</p>
-        </div>
-
+        {% for lyric in user_lyrics %}
+          <div class="song-card">
+            <h3>{{lyric.song_name}}</h3>
+            <p class="artist-name"><strong>Artist:</strong> {{lyric.song_artist}}</p>
+            <p class="genre"><strong>Genre:</strong> {{lyric.song_genre}}</p>
+            <p class="Mood"><strong>Mood:</strong> {{lyric.song_mood}}</p>
+            <p><strong>Album:</strong> {{ lyric.song_album }}</p>
+            <p class="lyrics">{{lyric.song_lyrics|safe }}</p>
+            <p class="date">
+              {{ lyric.date_created.strftime("%d %B %Y") if lyric.date_created else "" }}
+            </p>
+          </div>
+        {% endfor %}
       </div>
     </section>
+
+    <script src="{{url_for('home.static', filename='js/songs.js')}}"></script>
   </main>
   {% endblock %}

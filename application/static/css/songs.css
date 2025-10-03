@@ -83,17 +83,36 @@ main {
 }
 
 .song-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 1rem;
+ display:flex;
+ justify-content: center;
+ align-items: center;
+ flex-direction: column;
+ /* border: 2px solid white; */
+ 
 }
 
 .song-card {
-  background-color: #443360;
+ display:flex;
+ justify-content: center;
+ align-items: center;
+  background: linear-gradient(135deg, #1a0025,  #443360);
   padding: 1rem;
   border-radius: 8px;
   transition: transform 0.2s;
+  flex-direction: column;
+  width: 100%;
+ border: 2px solid white;
+ margin: 1rem;
 }
+
+/* .song-card{
+  padding: 2rem;
+  margin-top: 2rem;
+  background: linear-gradient(135deg, #1a0025, #2a003f);
+  border-radius: 1rem;
+  color: #e0d7ff;
+  box-shadow: 0 0 20px rgba(128, 0, 255, 0.15);
+} */
 
 .song-card:hover {
   transform: scale(1.03);
@@ -107,6 +126,11 @@ main {
 .song-card p {
   color: #e0c8ff;
   margin-bottom: 0.3rem;
+}
+
+p .lyrics {
+  display: grid;
+  place-content: center;
 }
 
 /* Footer */

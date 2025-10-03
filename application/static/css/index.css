@@ -175,8 +175,41 @@ footer {
   }
 }
 
+@media screen and (max-width: 360px) {
+  body{
+    font-size: .5rem;
+  }
+  main {
+    max-width: 360px;
+    /* padding: 1rem; */
+  }
+
+  .search-box input, 
+  .search-box select, 
+  .search-box button {
+    flex: 1 1 auto;
+  }
+  .nav-bar ul{
+    display: flex;
+    flex-direction: column;
+  }
+  ul{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    }
+  .h-header{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+  }
+}
+
+
 /* Medium devices (tablets) */
-@media screen and (min-width: 577px) and (max-width: 900px) {
+/* @media screen and (min-width: 577px) and (max-width: 900px) {
   main {
     max-width: 570px;
     padding: 1.5rem;
@@ -187,7 +220,7 @@ footer {
   .search-box button {
     flex: 1 1 auto;
   }
-}
+} */
 
 /* Large devices (desktop) */
 @media screen and (min-width: 901px) {

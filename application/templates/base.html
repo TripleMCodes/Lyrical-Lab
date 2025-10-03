@@ -6,17 +6,18 @@
   {% block title %}
   {% endblock %}
   <link rel="stylesheet" href="{{url_for('home.static', filename='css/lyrical_lab.css')}}">
-  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="{{url_for('home.static', filename='css/index.css')}}">
+  <link rel="stylesheet" href="{{url_for('home.static' ,filename='css/songs.css')}}">
 
 </head>
 <body>
-  <header>
+  <header class="h-header">
     <h1>Lyrical Lab</h1>
 
     {% block quote %}
     {% endblock %}
 
-  <nav>
+  <nav class="nav-bar">
     <ul>
       <li><a href="{{ url_for('home.index') }}">Home</a></li>
       {% if current_user.is_authenticated %}

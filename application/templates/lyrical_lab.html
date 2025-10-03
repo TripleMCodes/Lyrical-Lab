@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+
 {% extends 'base.html' %}
 
 {% block title %}
@@ -19,7 +19,7 @@
       {% endfor %}
     </div>
     {% endif %}
-    {% endwith %}
+  {% endwith %}
 
 {% block main %}
      <main>
@@ -30,7 +30,8 @@
         <input type="text" id="song-name" placeholder="Song Name" class="song-details">
         <input type="text" id="artist" placeholder="Artist" class="song-details">
         <input type="text" id="genre" placeholder="Genre" class="song-details">
-        <input type="text" id="mood" placeholder="Mood" class="song-details">
+        <input type="text" id="mood" placeholder="Mood (Optional)" class="song-details">
+        <input type="text" id="album" placeholder="Album (Optional)" class="song-details">
       </div>
     </section>
 
@@ -42,7 +43,17 @@
         <button id="decrease-font">A-</button>
         <button id="save-lyrics">Save</button>
       </div>
-      <textarea id="lyrics-area" placeholder="Type your lyrics here..."></textarea>
+      <div class="lyric-box">
+        <textarea id="lyrics-area" placeholder="Type your lyrics here..."></textarea>
+        <div class="sybl-counter">
+          <h4 style="margin: .009rem">Syllables/Line</h4>
+          <ul class="counters">
+            <li>
+              line 1: 0
+            </li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <!-- word counter -->
@@ -54,6 +65,7 @@
     <section class="word-search">
       <h2>Word Explorer</h2>
       <div class="search-box">
+        
         <input type="text" id="word-input" placeholder="Type a word...">
         <select id="search-type">
           <option value="rhyme">Rhyme</option>
@@ -74,4 +86,3 @@
   <script src="{{url_for('home.static', filename='js/lyrical_lab.js')}}" defer></script>
 {% endblock %}
 
-</html>
