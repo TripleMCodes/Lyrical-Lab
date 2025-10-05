@@ -73,6 +73,10 @@
             <p class="date">
               {{ lyric.date_created.strftime("%d %B %Y") if lyric.date_created else "" }}
             </p>
+            <div class="btn-container">
+              <button id="open-ll">Edit Song</button>
+              <button id="critique">Critique Song</button>
+            </div>
           </div>
         {% endfor %}
       </div>

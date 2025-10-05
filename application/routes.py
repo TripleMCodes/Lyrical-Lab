@@ -1,12 +1,13 @@
 from flask import render_template, request, redirect, url_for, flash, jsonify
 from flask import Blueprint, render_template
-from models import Users, Lyrics
+from models import Users, Lyrics, StateFold
 from flask_login import login_required, current_user
 import pronouncing 
 import pyphen
 import logging
 import datetime
 import re
+from .lyrics_n_summarization import OpenRouterClient
 logging.basicConfig(level=logging.DEBUG)
 
 #syllable counter class
@@ -195,3 +196,89 @@ def filter():
         albums=albums,
         date=dates
     )
+
+
+from app import db
+
+@home.route('/statefold', methods=['GET','POST'])
+@login_required
+def save_state():
+    if request.method == 'POST':
+        data = request.get_json()
+        statefold_data = {}
+
+        # Collect fields
+        if data.get("song_lyrics"): statefold_data["song_lyrics"] = data["song_lyrics"]
+        if data.get("song_name"): statefold_data["song_name"] = data["song_name"]
+        if data.get("song_artist"): statefold_data["song_artist"] = data["song_artist"]
+        if data.get("song_genre"): statefold_data["song_genre"] = data["song_genre"]
+        if data.get("song_mood"): statefold_data["song_mood"] = data["song_mood"]
+        if data.get("song_album"): statefold_data["song_album"] = data["song_album"]
+
+        # Add user_id to filter by user
+        statefold_data["user_id"] = current_user.uid
+
+        # Try to find an existing draft for this user and song name (adjust as needed)
+        draft = StateFold.query.filter_by(
+            user_id=current_user.uid,
+            song_name=statefold_data.get("song_name")
+        ).first()
+
+        if draft:
+            db.session.delete(draft)
+            db.session.commit()
+
+            new_state = StateFold(**statefold_data)
+            db.session.add(new_state)
+            db.session.commit()
+        else:
+            new_state = StateFold(**statefold_data)
+            db.session.add(new_state)
+            db.session.commit()
+
+        return "", 200
+    if request.method == 'GET':
+
+        previous_song = StateFold.query.filter_by(user_id=current_user.uid).first()
+        if previous_song:
+            data = {}
+            if previous_song.song_name: data['song_name'] = previous_song.song_name
+            if previous_song.song_lyrics: data['song_lyrics'] = previous_song.song_lyrics
+            if previous_song.song_genre: data['song_genre'] = previous_song.song_genre
+            if previous_song.song_artist: data['song_artist'] = previous_song.song_artist
+            if previous_song.song_mood: data['song_mood'] = previous_song.song_mood
+            if previous_song.song_album: data['song_album'] = previous_song.song_album
+           
+            return jsonify(data), 200
+        return "", 404
+    
+@home.route('/generate-lyrics', methods=['POST'])
+@login_required
+def gen_lyrics():
+    
+    data = request.get_json()
+    genre = data['genre']
+    lyric = data['lyric']
+
+    ai = OpenRouterClient()
+    data = {}
+    data['lyrics'] = ai.generate_lyrics(lyric, genre)
+
+    if data:
+        return jsonify(data), 200 
+    return jsonify({"error": "generation failed"}), 404
+
+
+@home.route('/lyrics-critique',  methods=['POST'])
+@login_required
+def lyrics_critique():
+   
+    data = request.get_json()
+    lyrics = data['lyrics']
+    ai = OpenRouterClient()
+
+    data = {}
+    data['critique']  = ai.critique_lyrics(lyrics)
+    if data:
+        return jsonify(data), 200
+    return jsonify({"error": "Critique process failed"})

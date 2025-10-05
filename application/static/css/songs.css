@@ -91,6 +91,26 @@ main {
  
 }
 
+.btn.container{
+  display:flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#open-ll, #critique{
+  background-color: #dcb6ff;
+  color:#2b1e3c;
+  padding: 1rem;
+  border-radius: 5px;
+  border: none;
+  transition: all 1s ease-in-out 0.5s;
+}
+
+#open-ll:hover, #critique:hover{
+  background-color: #2b1e3c;
+  color:#dcb6ff;
+}
+
 .song-card {
  display:flex;
  justify-content: center;
@@ -103,6 +123,7 @@ main {
   width: 100%;
  border: 2px solid white;
  margin: 1rem;
+ transition: all 1s ease-in-out 0.5s;
 }
 
 /* .song-card{

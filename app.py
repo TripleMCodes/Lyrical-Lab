@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, Response, url_for, redirect
 from flask_migrate import Migrate
+
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager
 
