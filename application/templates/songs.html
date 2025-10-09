@@ -65,10 +65,10 @@
         {% for lyric in user_lyrics %}
           <div class="song-card">
             <h3>{{lyric.song_name}}</h3>
-            <p class="artist-name"><strong>Artist:</strong> {{lyric.song_artist}}</p>
-            <p class="genre"><strong>Genre:</strong> {{lyric.song_genre}}</p>
-            <p class="Mood"><strong>Mood:</strong> {{lyric.song_mood}}</p>
-            <p><strong>Album:</strong> {{ lyric.song_album }}</p>
+            <p class="artist-name"><strong>Artist:</strong> <span>{{lyric.song_artist}}</span></p>
+            <p class="genre"><strong>Genre:</strong> <span>{{lyric.song_genre}}</span></p>
+            <p class="Mood"><strong>Mood:</strong><span>{{lyric.song_mood}}</span> </p>
+            <p><strong>Album:</strong> <span>{{ lyric.song_album }}</span></p>
             <p class="lyrics">{{lyric.song_lyrics|safe }}</p>
             <p class="date">
               {{ lyric.date_created.strftime("%d %B %Y") if lyric.date_created else "" }}
@@ -76,9 +76,17 @@
             <div class="btn-container">
               <button id="open-ll">Edit Song</button>
               <button id="critique">Critique Song</button>
+              <button id="delete">Delete Song</button>
             </div>
-          </div>
+          
+            <div class="res off">
+              <p class="results">Lorem ipsum dolor sit amet consectetur adipisicing elit. Est aspernatur amet sed repellat fuga reprehenderit perferendis! Iure, quasi minus. Quis neque numquam aliquam, laborum doloremque consequuntur illum ex quia obcaecati?</p>
+              <div class="spinner" aria-hidden="true"></div>
+              <button class="remove">remove</button>
+            </div>
+        </div>
         {% endfor %}
+       
       </div>
     </section>
 

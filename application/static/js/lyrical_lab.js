@@ -1,4 +1,6 @@
-// const { createElement } = require("react");
+//notications
+let msgBox = document.querySelector(".notifications")
+let notyTimeout;
 
 //Lyric Writing Area element
 let increaseFontBtn = document.getElementById('increase-font');
@@ -13,10 +15,23 @@ let searchTypeOptions = document.getElementById('search-type');
 let searchBtn = document.getElementById('search-btn');
 let resultsList = document.getElementById('results-list');
 
+// notification functions
+function removeMsg() {
+    msgBox.classList.remove('on');
+    msgBox.classList.add('off');
+}
+function notify(notification) {
+    clearTimeout(notyTimeout);
+    msgBox.classList.remove('off');
+    msgBox.classList.add('on');
+    msgBox.children[0].innerText = notification;
+    notyTimeout = setTimeout(removeMsg, 5000);
+}
 // helper to get current selected option text
 function getSelectedSearchText() {
     const sel = searchTypeOptions.options[searchTypeOptions.selectedIndex];
     return sel ? sel.text : '';
+
 }
 function generateLyrics() {
 
@@ -40,7 +55,8 @@ function generateLyrics() {
         resultsList.appendChild(li);
     })
     .catch(err => {
-        console.log('There has been an error', err);
+        let n = 'There has been an error' + err;
+        notify(n)
         return ""
     })
 }
@@ -65,6 +81,7 @@ searchBtn.addEventListener('click', async () => {
 
 //Save lyrics
 let saveLyricsBtn = document.getElementById('save-lyrics');
+const updateBtn = document.getElementById('update-lyrics');
 let songNameInput = document.getElementById('song-name');
 let artist = document.getElementById('artist');
 let genre = document.getElementById('genre');
@@ -178,11 +195,70 @@ function saveLyrics() {
         body: JSON.stringify(data)
     }).then(response => {
         if (response.ok) {
-            console.log("Lyrics saved successfully!");
+            let n = "song saved successfully!";
+            notify(n);
         } else {
-            console.error("Error saving lyrics:", response.status);
+            notify("couldn't save lyrics")
         }
     }).catch(error => console.error("Fetch error:", error));
+}
+
+function updateLyrics() {
+    let data = {};
+    let lyrics = lyricsInput.value;
+    let songName = songNameInput.value;
+    let artistName = artist.value;
+    let songGenre = genre.value;
+    let song_mood = mood.value;
+    let albumValue = album.value;
+    let song_id = updateBtn.dataset.songId; 
+
+    if (lyrics) data['song_lyrics'] = lyrics
+    else {
+        let n = 'Cannot save, lyrics empty';
+        notify(n);
+    }
+    if (songName) data['song_name'] = songName
+    else {
+        let n = 'Cannot save, song name empty';
+        notify(n);
+    }
+    if (artistName) data['song_artist'] = artistName
+    else {
+        let n = 'Cannot save, artist empty';
+        notify(n);
+    }
+    if (songGenre) data['song_genre'] = songGenre
+    else {
+        let n = 'Cannot save, genre empty';
+        notify(n);
+    }
+    if (song_mood) data['song_mood'] = song_mood
+    else {
+        let n = 'Cannot save, mood empty';
+        notify(n);
+    }
+    if (albumValue) data['song_album'] = albumValue
+    if (song_id) data['song_id'] = song_id;
+
+     fetch('/update-song', {
+        method: 'POST',
+        headers: { 
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(data)
+    }).then(response => {
+        if (response.ok) {
+            n = "song successfully updated";
+            notify(n);
+        }
+        else {
+            let n = "Couldn't update song please try again";
+            notify(n);
+        }
+    }).catch(err => {
+        console.log(`there was an error ${err}`);
+    })
 }
 
 let saveStateTimeout;
@@ -210,10 +286,13 @@ function saveState() {
         body: JSON.stringify(data)
     }).then(response => {
         if (response.ok) {
-            console.log('data sent and received');
+            // let n = songName + " saved!";
+            // notify(n);
+            return
         }
         else {
-            console.log('data sent but not used');
+            n = 'an error, occurred could not  save song';
+            notify(n);
         }
     }).catch(err => {
         console.log(`there was an error ${err}`);
@@ -252,7 +331,13 @@ lyricsInput.addEventListener('input', () => {
     saveStateTimeout = setTimeout(saveState, 3000); 
 });
 lyricsInput.addEventListener('input', countSyllables);
-saveLyricsBtn.addEventListener('click', saveLyrics);
+if (saveLyricsBtn) {
+    saveLyricsBtn.addEventListener('click', saveLyrics);
+}
+if (updateBtn) {
+  const songId = updateBtn.dataset.songId; // string or undefined
+  updateBtn.addEventListener('click', updateLyrics)
+}
 critiqueBtn.addEventListener('click', critiqueLyrics);
 
 

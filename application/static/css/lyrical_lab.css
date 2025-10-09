@@ -278,3 +278,16 @@ footer {
   .search-box button { flex: 1 1 25%; }
   .font-controls button { flex: 1 1 auto; }
 }
+
+.on {
+  background-color: #5d4b7a;
+  color:#c29cff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+}
+
+.off{
+  display: none;
+}

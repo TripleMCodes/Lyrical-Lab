@@ -101,7 +101,13 @@ def songs():
 @home.route('/lyrical lab')
 @login_required
 def lyrical_lab():
-    return render_template('lyrical_lab.html')
+    song_id = request.args.get('song_id')
+    song = None
+    if song_id:
+        song = Lyrics.query.filter_by(song_id=song_id, user_id=current_user.uid).first()
+        return render_template('lyrical_lab.html', song_id=song.song_id)
+    else:
+        return render_template('lyrical_lab.html')
 
 @home.route('/count-syllables', methods=['POST'])
 def syllable_count():
@@ -133,6 +139,9 @@ def save_lyrics():
         lyrics_kwargs["song_mood"] = data.get('mood')
     if data.get('album'):
         lyrics_kwargs["song_album"] = data.get('album')
+    
+    if Lyrics.query.filter_by(**lyrics_kwargs):
+        logging.debug('song already exists')
 
     new_lyrics = Lyrics(**lyrics_kwargs)
 
@@ -204,6 +213,11 @@ from app import db
 @login_required
 def save_state():
     if request.method == 'POST':
+        #remove previous drafts
+        from app import db
+        StateFold.query.filter_by(user_id=current_user.uid).delete()
+        db.session.commit()
+
         data = request.get_json()
         statefold_data = {}
 
@@ -279,6 +293,92 @@ def lyrics_critique():
 
     data = {}
     data['critique']  = ai.critique_lyrics(lyrics)
+    # data['critique'] =""""""
+    logging.debug(data)
     if data:
         return jsonify(data), 200
     return jsonify({"error": "Critique process failed"})
+
+
+@home.route('/edit-song', methods=['POST'])
+@login_required
+def edit_song():
+    data = request.get_json() or {}
+    statefold_data = {}
+
+    # map incoming fields
+    for key in ("song_name", "song_lyrics", "song_genre", "song_artist", "song_mood", "song_album"):
+        if data.get(key):
+            statefold_data[key] = data[key]
+
+    statefold_data["user_id"] = current_user.uid
+
+    # prefer explicit song_id from client if provided
+    song = None
+    song_id = data.get("song_id")
+    if song_id:
+        song = Lyrics.query.filter_by(song_id=song_id, user_id=current_user.uid).first()
+    else:
+        name = statefold_data.get("song_name")
+        if name:
+            song = Lyrics.query.filter_by(user_id=current_user.uid, song_name=name).first()
+
+    # ensure only one draft per user: delete any existing drafts for this user
+    from app import db
+    StateFold.query.filter_by(user_id=current_user.uid).delete()
+    db.session.commit()
+
+    # create new draft from incoming data
+    draft = StateFold(**statefold_data)
+    db.session.add(draft)
+    db.session.commit()
+
+    # return redirect; include song_id if we found a song to edit
+    if song:
+        logging.debug('song exist in lyrics table')
+        return jsonify({"redirect": url_for('home.lyrical_lab', song_id=song.song_id)}), 200
+
+    
+    logging.debug('song does not exist in lyrics table')
+    return jsonify({"redirect": url_for('home.lyrical_lab')}), 200
+
+
+@home.route('/update-song', methods=['POST'])
+@login_required
+def update_song():
+    data = request.get_json() or {}
+    song_id = data.get("song_id")
+    if not song_id:
+        return jsonify({"error": "Missing song_id"}), 400
+
+    # find the song belonging to the current user
+    song = Lyrics.query.filter_by(song_id=song_id, user_id=current_user.uid).first()
+    if not song:
+        return jsonify({"error": "Song not found"}), 404
+
+    # update only fields provided
+    if "song_name" in data:
+        song.song_name = data.get("song_name")
+    if "song_lyrics" in data:
+        song.song_lyrics = data.get("song_lyrics")
+    if "song_artist" in data:
+        song.song_artist = data.get("song_artist")
+    if "song_genre" in data:
+        song.song_genre = data.get("song_genre")
+    if "song_mood" in data:
+        song.song_mood = data.get("song_mood")
+    if "song_album" in data:
+        song.song_album = data.get("song_album")
+
+    # update modified date (model uses Date)
+    song.date_modified = datetime.date.today()
+
+    from app import db
+    db.session.commit()
+    logging.debug(f"Updated song {song.song_id} for user {current_user.uid}")
+    return jsonify({"message": "Song updated", "song_id": song.song_name}), 200
+
+
+
+
+

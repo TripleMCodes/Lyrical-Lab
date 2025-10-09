@@ -23,6 +23,11 @@
 
 {% block main %}
      <main>
+    <!-- notifications -->
+    <div class="notifications off">
+      <!-- inserted by js -->
+      <p></p>
+    </div>
     <!-- Song Details -->
     <section class="song-details">
       <h2>Song Details</h2>
@@ -41,7 +46,11 @@
       <div class="font-controls">
         <button id="increase-font">A+</button>
         <button id="decrease-font">A-</button>
-        <button id="save-lyrics">Save</button>
+        {% if song_id %}
+          <button id="update-lyrics" data-song-id="{{ song_id }}">Update</button>
+        {% else %}
+          <button id="save-lyrics">Save</button>
+        {% endif %}
         <button id="critique-lyrics">Critique Lyrics</button>
       </div>
       <div class="lyric-box">
