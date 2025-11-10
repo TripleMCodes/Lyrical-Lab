@@ -1,0 +1,26 @@
+# Core web framework
+Flask>=2.0,<3.0
+
+# Database / ORM / migrations
+Flask-SQLAlchemy>=3.0
+Flask-Migrate>=4.0
+pymysql>=1.0
+
+# Authentication
+Flask-Login>=0.6
+
+# Utilities used by the app
+requests>=2.28
+pronouncing>=0.2
+pyphen>=0.12
+
+# Optional / AI & embeddings (heavy; only needed for LyricBot / embeddings features)
+txtai>=6.0
+transformers>=4.0
+sentence-transformers>=2.2
+
+# Optional: load .env files into environment (if you migrate to env vars)
+python-dotenv>=1.0
+
+# Pin a WSGI server for production deployments if needed
+gunicorn>=20.0
