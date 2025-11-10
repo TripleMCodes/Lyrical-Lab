@@ -23,20 +23,27 @@ def create_app():
     login_manager = LoginManager()
     login_manager.init_app(app)
 
-    from models import Users
+    from models import Users, Admin
     @login_manager.user_loader
-    def load_user(uid):
-        return Users.query.get(uid)
+    def load_user(user_id):
+        # try to load regular user first
+        user = Users.query.get(user_id)
+        if user:
+            return user
+        # fallback to admin user
+        return Admin.query.get(user_id)
     
     @login_manager.unauthorized_handler
     def unauthorized_callback():
-        return redirect(url_for('authen.sign_up'))
+        # redirect to the normal login page instead of signup
+        return redirect(url_for('authen.login'))
 
     from application.routes import home
     from authentication.routes import authen
+    from admin.routes import admin_bp
     app.register_blueprint(home)
-    # app.register_blueprint(authen)
     app.register_blueprint(authen)
+    app.register_blueprint(admin_bp)
     
 
     migrate = Migrate(app, db)

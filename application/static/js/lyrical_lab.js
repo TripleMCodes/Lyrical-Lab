@@ -53,9 +53,11 @@ function generateLyrics() {
         let li = document.createElement('li');
         li.innerText = data["lyrics"];
         resultsList.appendChild(li);
+        searchWord.value = ""
     })
     .catch(err => {
         let n = 'There has been an error' + err;
+        searchWord.value = ""
         notify(n)
         return ""
     })
@@ -71,6 +73,7 @@ searchBtn.addEventListener('click', async () => {
             let li = document.createElement('li');
             li.innerText = word["word"];
             resultsList.appendChild(li);
+            searchWord.value = ""
         });
     }
     else {
@@ -364,6 +367,7 @@ window.onload = function() {
             mood.value = data['song_mood'];
             album.value = data['song_album'];
             lyricsInput.value = data['song_lyrics'];
+            console.log(data['song_lyrics'])
             console.log('all is well');
         })
         .catch(err => {

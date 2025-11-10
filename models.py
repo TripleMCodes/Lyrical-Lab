@@ -8,6 +8,7 @@ class Users(db.Model,  UserMixin):
     artist_name = db.Column(db.String(150), unique=True, nullable=False)
     age = db.Column(db.Integer, nullable=False)
     password = db.Column(db.String(255), nullable=False)
+    # user_status = db.Column(db.String(100), nullable=False, default="user")
 
     def __repr__(self):
         return f'{self.artist_name}'
@@ -29,6 +30,7 @@ class Lyrics(db.Model):
     date_modified = db.Column(db.Date, nullable=False, default=db.func.current_date(), onupdate=db.func.current_date())
     song_mood = db.Column(db.String(100), nullable=True)
     song_album = db.Column(db.String(100), nullable=True)
+    
 
     def __repr__(self):
         return f'{self.song_name} by {self.song_artist}'
@@ -54,3 +56,16 @@ class StateFold(db.Model):
     
     def get_id(self):
         return str(self.id)
+
+class Admin(db.Model, UserMixin):
+    __tablename__ = "admin"
+
+    admin_id = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    admin_name = db.Column(db.String(150), unique=True, nullable=False)
+    password = db.Column(db.String(255), nullable=False)
+
+    def __repr__(self):
+        return f'{self.admin_name}'
+
+    def get_id(self):
+        return str(self.admin_id)

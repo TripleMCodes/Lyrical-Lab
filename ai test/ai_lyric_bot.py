@@ -326,7 +326,7 @@ try:
             break
         #find relevent lyrics
         results = embeddings.search(question, 3)
-        if results and questons != "":
+        if results and question.strip():
             # uid, score = results[0]
             # context = lyrics[uid]
             # answer = qa(question=question, context=context)

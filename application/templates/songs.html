@@ -12,6 +12,16 @@
 
   {% block main %}
     <main>
+  
+    <div id="confirm-modal" class="model hidden" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="model-inner">
+        <h3>Are you sure you want to delete this song?</h3>
+        <div class="btn-container">
+          <button id="confirm-yes">Yes</button>
+          <button id="confirm-cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
     <!-- Filters Section -->
     <section class="filters">
       <h2>Filter Songs</h2>
@@ -64,30 +74,38 @@
         <!-- Example card, JS will generate dynamically -->
         {% for lyric in user_lyrics %}
           <div class="song-card">
-            <h3>{{lyric.song_name}}</h3>
-            <p class="artist-name"><strong>Artist:</strong> <span>{{lyric.song_artist}}</span></p>
-            <p class="genre"><strong>Genre:</strong> <span>{{lyric.song_genre}}</span></p>
-            <p class="Mood"><strong>Mood:</strong><span>{{lyric.song_mood}}</span> </p>
-            <p><strong>Album:</strong> <span>{{ lyric.song_album }}</span></p>
-            <p class="lyrics">{{lyric.song_lyrics|safe }}</p>
-            <p class="date">
-              {{ lyric.date_created.strftime("%d %B %Y") if lyric.date_created else "" }}
-            </p>
-            <div class="btn-container">
-              <button id="open-ll">Edit Song</button>
-              <button id="critique">Critique Song</button>
-              <button id="delete">Delete Song</button>
-            </div>
-          
-            <div class="res off">
-              <p class="results">Lorem ipsum dolor sit amet consectetur adipisicing elit. Est aspernatur amet sed repellat fuga reprehenderit perferendis! Iure, quasi minus. Quis neque numquam aliquam, laborum doloremque consequuntur illum ex quia obcaecati?</p>
-              <div class="spinner" aria-hidden="true"></div>
-              <button class="remove">remove</button>
-            </div>
+          <h3>{{ lyric.song_name }}</h3>
+          <p class="artist-name"><strong>Artist:</strong> <span>{{ lyric.song_artist }}</span></p>
+          <p class="genre"><strong>Genre:</strong> <span>{{ lyric.song_genre }}</span></p>
+          <p class="mood"><strong>Mood:</strong> <span>{{ lyric.song_mood }}</span></p>
+          <p><strong>Album:</strong> <span>{{ lyric.song_album }}</span></p>
+          <p class="lyrics">{{ lyric.song_lyrics|safe }}</p>
+          <p class="date">{{ lyric.date_created.strftime("%d %B %Y") if lyric.date_created else "" }}</p>
+          <div class="btn-container">
+            <button class="open-ll">Edit Song</button>
+            <button class="critique">Critique Song</button>
+            <button class="delete-btn" data-song-id="{{ lyric.song_id }}">Delete Song</button>
+          </div>
+          <div class="res off">
+            <p class="results"></p>
+            <div class="spinner" aria-hidden="true"></div>
+            <button class="remove">remove</button>
+          </div>
         </div>
-        {% endfor %}
-       
+    {% else %}
+        <p>No songs found for these filters.</p>
+    {% endfor %}
+     
+      {# pagination controls #}
+      {% if total_pages and total_pages > 1 %}
+        <nav class="pagination">
+          <a class="page-link" href="{{ url_for('home.songs', page=page-1) }}" {% if page<=1 %}aria-disabled="true"{% endif %}>Prev</a>
+          <span>Page {{ page }} / {{ total_pages }}</span>
+          <a class="page-link" href="{{ url_for('home.songs', page=page+1) }}" {% if page>=total_pages %}aria-disabled="true"{% endif %}>Next</a>
+        </nav>
+      {% endif %}
       </div>
+
     </section>
 
     <script src="{{url_for('home.static', filename='js/songs.js')}}"></script>

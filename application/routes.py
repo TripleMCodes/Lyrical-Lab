@@ -10,6 +10,9 @@ import re
 from .lyrics_n_summarization import OpenRouterClient
 logging.basicConfig(level=logging.DEBUG)
 
+#number of songs displayed per page (display songs route)
+PER_PAGE = 3
+
 #syllable counter class
 
 dic = pyphen.Pyphen(lang='en')
@@ -64,49 +67,87 @@ def word_search():
     return render_template('word_search.html')
 
 @home.route('/display songs')
+@login_required
 def songs():
-    from app import db
-    logging.debug(current_user.uid)
-    user_lyrics = Lyrics.query.filter_by(user_id=current_user.uid).all()
-
-    for lyric in user_lyrics:
-        logging.debug(
-            f'Song: {lyric.song_name}, Artist: {lyric.song_artist}, Genre: {lyric.song_genre}, Mood: {lyric.song_mood}')
-        # logging.debug(f'Song lyrics: {lyric.song_lyrics}')
+    # from app import db
+    # StateFold.query.filter_by(user_id=current_user.uid).delete()
+    # db.session.commit()
+    page = request.args.get('page', 1, type=int)
+    logging.debug(page)
+    base_query = Lyrics.query.filter_by(user_id=current_user.uid).order_by(Lyrics.date_created.desc())
+    pagination = base_query.paginate(page=page, per_page=PER_PAGE, error_out=False)
+    user_lyrics = pagination.items
 
     for songs in user_lyrics:
         songs.song_lyrics = re.sub(r'\r?\n', '<br>', songs.song_lyrics)
 
-    genres = [lyric.song_genre for lyric in user_lyrics]
-    moods = [lyric.song_mood for lyric in user_lyrics]
-    date = [lyric.date_created for lyric in user_lyrics]
-    albums =  [lyric.song_album for lyric in user_lyrics if lyric.song_album != None]
+    genres = list(set(lyric.song_genre for lyric in Lyrics.query.filter_by(user_id=current_user.uid).all()))
+    moods = list(set(lyric.song_mood for lyric in Lyrics.query.filter_by(user_id=current_user.uid).all()))
+    albums = list(set(lyric.song_album for lyric in Lyrics.query.filter_by(user_id=current_user.uid).all() if lyric.song_album))
 
-    genres = list(set(genres))
-    moods = list(set(moods))
-    albums = list(set(albums))
-    # date = list(set(date))
+    new_date = []
+    for dt in list(set(lyric.date_created for lyric in Lyrics.query.filter_by(user_id=current_user.uid).all() if lyric.date_created)):
+        new_date.append(dt.strftime("%d %B %Y"))
+
+    return render_template(
+                            'songs.html', 
+                             user_lyrics=user_lyrics,
+                             genres=genres,
+                             new_date=new_date,
+                             moods=moods,
+                             albums=albums,
+                             page=page,
+                             total_pages=pagination.pages
+                    )
+    
+    # logging.debug(current_user.uid)
+    # user_lyrics = Lyrics.query.filter_by(user_id=current_user.uid).all()
+
+    # for lyric in user_lyrics:
+    #     logging.debug(
+    #         f'Song: {lyric.song_name}, Artist: {lyric.song_artist}, Genre: {lyric.song_genre}, Mood: {lyric.song_mood}')
+    #     # logging.debug(f'Song lyrics: {lyric.song_lyrics}')
+
+    # for songs in user_lyrics:
+    #     songs.song_lyrics = re.sub(r'\r?\n', '<br>', songs.song_lyrics)
+
+    # genres = [lyric.song_genre for lyric in user_lyrics]
+    # moods = [lyric.song_mood for lyric in user_lyrics]
+    # date = [lyric.date_created for lyric in user_lyrics]
+    # albums =  [lyric.song_album for lyric in user_lyrics if lyric.song_album != None]
+
+    # genres = list(set(genres))
+    # moods = list(set(moods))
+    # albums = list(set(albums))
+    # # date = list(set(date))
 
     
 
-    new_date = []
-    for dt in list(set(date)):
-        dt = dt.strftime("%d %B %Y")
-        new_date.append(dt)
+    # new_date = []
+    # for dt in list(set(date)):
+    #     dt = dt.strftime("%d %B %Y")
+    #     new_date.append(dt)
 
-    logging.debug(moods)
-    logging.debug(new_date)
-    return render_template('songs.html', user_lyrics=user_lyrics, genres=genres, new_date=new_date, moods=moods, albums=albums)
+    # logging.debug(moods)
+    # logging.debug(new_date)
+    # return render_template('songs.html', user_lyrics=user_lyrics, genres=genres, new_date=new_date, moods=moods, albums=albums)
 
 @home.route('/lyrical lab')
 @login_required
 def lyrical_lab():
+
+
     song_id = request.args.get('song_id')
     song = None
     if song_id:
         song = Lyrics.query.filter_by(song_id=song_id, user_id=current_user.uid).first()
+        logging.debug("There is a song id")
         return render_template('lyrical_lab.html', song_id=song.song_id)
     else:
+        #remove previous drafts
+        # from app import db
+        # StateFold.query.filter_by(user_id=current_user.uid).delete()
+        # db.session.commit()
         return render_template('lyrical_lab.html')
 
 @home.route('/count-syllables', methods=['POST'])
@@ -154,7 +195,50 @@ def save_lyrics():
 @home.route('/filter', methods=['POST', 'GET'])
 @login_required
 def filter():
-    data = request.get_json()
+    # data = request.get_json() or {}
+    # page = int(data.get('page', 1))
+    # genre = data.get("genre")
+    # mood = data.get("mood")
+    # date = data.get("date")
+    # album = data.get("album")
+
+    # filters = [Lyrics.user_id == current_user.uid]
+    # logging.debug(filters)
+    # if genre: filters.append(Lyrics.song_genre == genre)
+    # if mood: filters.append(Lyrics.song_mood == mood)
+    # if album: filters.append(Lyrics.song_album == album)
+    # if date:
+    #     try:
+    #         date_formatted = datetime.datetime.strptime(date, "%d %B %Y").date()
+    #         filters.append(Lyrics.date_created == date_formatted)
+    #     except Exception as e:
+    #         logging.error(f'date parsing error: {e}')
+    # # date = []
+    # # for dt in list(set(lyric.date_created for lyric in Lyrics.query.filter_by(user_id=current_user.uid).all() if lyric.date_created)):
+    # #     date.append(dt.strftime("%d %B %Y"))
+    
+    # base_query = Lyrics.query.filter(*filters).order_by(Lyrics.date_created.desc())
+    # pagination = base_query.paginate(page=page, per_page=PER_PAGE, error_out=False)
+    # user_lyrics = pagination.items
+
+    # for song in user_lyrics:
+    #     song.song_lyrics = re.sub(r'\r?\n', '<br>', song.song_lyrics)
+    
+    # genres = list(set(lyric.song_genre for lyric in user_lyrics if lyric. song_genre))
+    # moods = list(set(lyric.song_mood for lyric in user_lyrics if lyric.song_mood))
+    # albums = list(set(getattr(lyric, "song_album", None) for lyric in user_lyrics if getattr(lyric, "song_album", None)))
+    # dates = [lyric.date_created for lyric in user_lyrics if lyric.date_created]
+    
+    # return render_template(
+    #     user_lyrics=user_lyrics,
+    #     genres=genres,
+    #     moods=moods,
+    #     albums=albums,
+    #     date=dates,
+    #     page=page,
+    #     total_pages=pagination.pages
+    # )
+    data = request.get_json() or {}
     if not data:
         return render_template('songs_list_partial.html', user_lyrics=[], genres=[], moods=[], date=[], albums=[])
 
@@ -162,6 +246,11 @@ def filter():
     mood = data.get("mood")
     date = data.get("date")
     album = data.get("album")
+    # read page from JSON payload (fallback to 1)
+    try:
+        page = int(data.get('page', 1))
+    except (TypeError, ValueError):
+        page = 1
 
     logging.debug(genre)
     logging.debug(mood)
@@ -183,7 +272,9 @@ def filter():
         except Exception as e:
             logging.error(f"Date parsing error: {e}")
 
-    user_lyrics = Lyrics.query.filter(*filters).all()
+    base_query = Lyrics.query.filter(*filters).order_by(Lyrics.date_created.desc())
+    pagination = base_query.paginate(page=page, per_page=PER_PAGE, error_out=False)
+    user_lyrics = pagination.items
 
     # Replace newlines with <br> for HTML display
     for song in user_lyrics:
@@ -203,11 +294,13 @@ def filter():
         genres=genres,
         moods=moods,
         albums=albums,
-        date=dates
+        date=dates,
+        page=page,
+        total_pages=pagination.pages
     )
 
 
-from app import db
+# from app import db
 
 @home.route('/statefold', methods=['GET','POST'])
 @login_required
@@ -215,8 +308,8 @@ def save_state():
     if request.method == 'POST':
         #remove previous drafts
         from app import db
-        StateFold.query.filter_by(user_id=current_user.uid).delete()
-        db.session.commit()
+        # StateFold.query.filter_by(user_id=current_user.uid).delete()
+        # db.session.commit()
 
         data = request.get_json()
         statefold_data = {}
@@ -229,6 +322,7 @@ def save_state():
         if data.get("song_mood"): statefold_data["song_mood"] = data["song_mood"]
         if data.get("song_album"): statefold_data["song_album"] = data["song_album"]
 
+        # logging.debug(f'the song is {data["song_lyrics"]}')
         # Add user_id to filter by user
         statefold_data["user_id"] = current_user.uid
 
@@ -262,7 +356,12 @@ def save_state():
             if previous_song.song_artist: data['song_artist'] = previous_song.song_artist
             if previous_song.song_mood: data['song_mood'] = previous_song.song_mood
             if previous_song.song_album: data['song_album'] = previous_song.song_album
-           
+
+            # logging.debug(data["song_lyrics"])
+            #remove previous drafts
+            # from app import db
+            # StateFold.query.filter_by(user_id=current_user.uid).delete()
+            # db.session.commit()
             return jsonify(data), 200
         return "", 404
     
@@ -318,10 +417,16 @@ def edit_song():
     song_id = data.get("song_id")
     if song_id:
         song = Lyrics.query.filter_by(song_id=song_id, user_id=current_user.uid).first()
+        logging.debug(f'the song id is {song_id}')
     else:
+        print("there is no song id")
         name = statefold_data.get("song_name")
+        genre = statefold_data.get("song_genre")
         if name:
-            song = Lyrics.query.filter_by(user_id=current_user.uid, song_name=name).first()
+            print(name)
+            song = Lyrics.query.filter_by(song_name=name, song_genre=genre,user_id=current_user.uid).first()
+            # song = Lyrics.query.filter_by(**statefold_data).first()
+            print(song)
 
     # ensure only one draft per user: delete any existing drafts for this user
     from app import db
@@ -373,12 +478,25 @@ def update_song():
     # update modified date (model uses Date)
     song.date_modified = datetime.date.today()
 
-    from app import db
-    db.session.commit()
-    logging.debug(f"Updated song {song.song_id} for user {current_user.uid}")
+    # from app import db
+    # db.session.commit()
+    # logging.debug(f"Updated song {song.song_id} for user {current_user.uid}")
     return jsonify({"message": "Song updated", "song_id": song.song_name}), 200
 
 
+@home.route('/delete-song', methods=['POST'])
+@login_required
+def delete_song():
 
+    data = request.get_json()
+
+    logging.debug(data['song_id']) 
+    song_id = int(data['song_id'])
+    # song = Lyrics.query.filter_by(user_id=current_user.uid, song_id=data['song_id']).first()
+    from app import db
+    Lyrics.query.filter_by(song_id=song_id, user_id=current_user.uid).delete()
+    db.session.commit()
+
+    return jsonify({"message": "Song deleted"}), 200
 
 

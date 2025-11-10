@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-<link rel="stylesheet" href="css/word_search.css">
+<!-- <link rel="stylesheet" href="css/word_search.css"> -->
 
 {% block title %}
   <title>Lyrical Lab - Search</title>
@@ -13,17 +13,24 @@
 {% block main %}
 
   <main>
-    <section class="search-section">
-      <input type="text" id="word-input" placeholder="Type a word...">
-      <select id="search-type">
-        <option value="rhyme">Rhyme</option>
-        <option value="nearRhyme">Near Rhyme</option>
-        <option value="synonym">Synonym</option>
-        <option value="related">Related Word</option>
-        <option value="homophone">Homophone</option>
-      </select>
-      <button id="search-btn">Search</button>
-    </section>
+   <!-- Word Search Section -->
+    <section class="word-search">
+      <h2>Word Explorer</h2>
+      <div class="search-box">
+        
+        <input type="text" id="word-input" placeholder="Type a word...">
+        <select id="search-type">
+          <option value="rhyme">Rhyme</option>
+          <option value="nearRhyme">nearRhyme</option>
+          <option value="synonym">Synonym</option>
+          <option value="related">Related</option>
+          <option value="homophone">Homophone</option>
+          <!-- <option value="gen-lyrics">Generate lyrics</option> -->
+          <!-- <option value="fos">Figure of speech</option> -->
+        </select>
+        <button id="search-btn">Search</button>
+      </div>
+
 
     <section class="results-section">
       <h2>Results</h2>
@@ -32,13 +39,15 @@
       </ul>
     </section>
 
-    <section class="notebook-section">
+    <!-- <section class="notebook-section">
       <h2>Notebook</h2>
       <button id="view-notebook">View Saved Words</button>
-      <ul id="notebook-list">
+      <ul id="notebook-list"> -->
         <!-- Saved words appear here -->
-      </ul>
-    </section>
+      <!-- </ul>
+    </section> -->
   </main>
+
+  <script src="{{url_for('home.static', filename='js/index.js')}}"></script>
 
 {% endblock %}

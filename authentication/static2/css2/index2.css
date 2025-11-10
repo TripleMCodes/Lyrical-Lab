@@ -42,12 +42,13 @@ nav ul  {
   align-items: center;
   list-style-type: none;
   flex-direction: row;
-  text-decoration: none;
+  
   margin-bottom: 0;
 }
 
 nav li a {
   color: #dcb6ff;
+  text-decoration: none;
 }
 
 nav li a:hover{
@@ -174,6 +175,24 @@ footer {
 
   .cta-btn {
     padding: 0.5rem 1rem;
+  }
+
+  .nav-bar{
+    /* background-color: papayawhip; */
+    width: 100%;
+    overflow-x: auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    /* padding: 0.5rem; */
+  }
+  .nav-bar ul li{
+    border-radius: 0;
+  }
+  .nav-bar ul li span{
+    /* background-color: white; */
+    /* font-size: 0.5rem; */
+    white-space: nowrap;
   }
 }
 
